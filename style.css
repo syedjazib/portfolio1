@@ -1,0 +1,71 @@
+/* Base Font Setup */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Custom Gradient Text for Hero Name */
+.gradient-text {
+    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Filter Button Styling */
+.filter-btn {
+    background-color: #1e293b; /* slate-800 */
+    color: #94a3b8; /* slate-400 */
+    border: 1px solid #334155; /* slate-700 */
+}
+
+.filter-btn:hover {
+    color: #ffffff;
+    border-color: #6366f1;
+}
+
+.filter-btn.active {
+    background-color: #4f46e5; /* indigo-600 */
+    color: #ffffff;
+    border-color: #4f46e5;
+}
+
+/* Project Card Animation & Hover Effects */
+.project-card {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #6366f1;
+}
+
+.project-card img {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Skill Card Hover */
+.skill-card {
+    transition: all 0.25s ease;
+}
+
+.skill-card:hover {
+    border-color: #6366f1;
+    background-color: #1e1b4b; /* subtle indigo tint */
+    transform: translateY(-3px);
+}
+
+/* Fade In Keyframes for Filtered Items */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
