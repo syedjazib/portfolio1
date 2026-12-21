@@ -1,45 +1,213 @@
+/* ==========================================================================
+   1. Custom Properties & Reset
+   ========================================================================== */
+:root {
+    --bg-main: #0f172a;       /* slate-900 */
+    --bg-card: #1e293b;       /* slate-800 */
+    --bg-card-hover: #1e1b4b; /* subtle indigo tint */
+    --border-subtle: #334155; /* slate-700 */
+    --text-primary: #f8fafc;  /* slate-50 */
+    --text-secondary: #94a3b8;/* slate-400 */
+    --accent-indigo: #6366f1; /* indigo-500 */
+    --accent-indigo-dark: #4f46e5; /* indigo-600 */
+    --accent-purple: #a855f7; /* purple-500 */
+    --accent-pink: #ec4899;   /* pink-500 */
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
 /* Base Font Setup */
 body {
     font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-indigo);
+}
+
+/* ==========================================================================
+   2. Typography & Utilities
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
 }
 
 /* Custom Gradient Text for Hero Name */
 .gradient-text {
-    background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+    background: linear-gradient(135deg, var(--accent-indigo) 0%, var(--accent-purple) 50%, var(--accent-pink) 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.section-padding {
+    padding: 5rem 0;
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   3. Navbar (Glassmorphism)
+   ========================================================================== */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background-color: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   4. Buttons & Filter Styling
+   ========================================================================== */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--accent-indigo-dark);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-indigo);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.35);
 }
 
 /* Filter Button Styling */
 .filter-btn {
-    background-color: #1e293b; /* slate-800 */
-    color: #94a3b8; /* slate-400 */
-    border: 1px solid #334155; /* slate-700 */
+    background-color: var(--bg-card);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    padding: 0.5rem 1.25rem;
+    border-radius: 999px;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
 }
 
 .filter-btn:hover {
     color: #ffffff;
-    border-color: #6366f1;
+    border-color: var(--accent-indigo);
 }
 
 .filter-btn.active {
-    background-color: #4f46e5; /* indigo-600 */
+    background-color: var(--accent-indigo-dark);
     color: #ffffff;
-    border-color: #4f46e5;
+    border-color: var(--accent-indigo-dark);
+    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+}
+
+.filter-btn:focus-visible,
+.btn-primary:focus-visible,
+.nav-link:focus-visible {
+    outline: 2px solid var(--accent-indigo);
+    outline-offset: 2px;
+}
+
+/* ==========================================================================
+   5. Project Cards & Grid
+   ========================================================================== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
 }
 
 /* Project Card Animation & Hover Effects */
 .project-card {
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     animation: fadeIn 0.4s ease forwards;
 }
 
 .project-card:hover {
     transform: translateY(-6px);
-    border-color: #6366f1;
+    border-color: var(--accent-indigo);
+    box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.7), 0 0 0 1px rgba(99, 102, 241, 0.2);
+}
+
+.project-card-media {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background-color: var(--bg-main);
 }
 
 .project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
     transition: transform 0.5s ease;
 }
 
@@ -47,17 +215,88 @@ body {
     transform: scale(1.05);
 }
 
+.project-card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.project-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc; /* indigo-300 */
+    border: 1px solid rgba(99, 102, 241, 0.25);
+}
+
+/* ==========================================================================
+   6. Skill Cards
+   ========================================================================== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
 /* Skill Card Hover */
 .skill-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+    text-align: center;
     transition: all 0.25s ease;
 }
 
 .skill-card:hover {
-    border-color: #6366f1;
-    background-color: #1e1b4b; /* subtle indigo tint */
+    border-color: var(--accent-indigo);
+    background-color: var(--bg-card-hover);
     transform: translateY(-3px);
 }
 
+/* ==========================================================================
+   7. Contact Form & Inputs
+   ========================================================================== */
+.form-input {
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder {
+    color: #64748b; /* slate-500 */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--accent-indigo);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ==========================================================================
+   8. Footer
+   ========================================================================== */
+.footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 2rem 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    text-align: center;
+}
+
+/* ==========================================================================
+   9. Animations & Accessibility
+   ========================================================================== */
 /* Fade In Keyframes for Filtered Items */
 @keyframes fadeIn {
     from {
@@ -67,5 +306,36 @@ body {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   10. Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 640px) {
+    .section-padding {
+        padding: 3.5rem 0;
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
